@@ -1,0 +1,113 @@
+########################################
+# Java
+########################################
+*.class
+*.log
+*.jar
+*.war
+*.ear
+
+########################################
+# Maven
+########################################
+/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+########################################
+# Gradle
+########################################
+.gradle/
+build/
+
+########################################
+# Spring Boot
+########################################
+application-local.yml
+application-dev.yml
+application-prod.yml
+application-*.properties
+application-*.yml
+
+########################################
+# Logs
+########################################
+logs/
+*.log
+
+########################################
+# JaCoCo / Reports
+########################################
+jacoco.exec
+target/site/
+coverage/
+reports/
+
+########################################
+# IntelliJ IDEA
+########################################
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+########################################
+# Eclipse
+########################################
+.project
+.classpath
+.settings/
+.factorypath
+
+########################################
+# VS Code
+########################################
+.vscode/
+
+########################################
+# OS
+########################################
+.DS_Store
+Thumbs.db
+
+########################################
+# Docker
+########################################
+.env
+.env.*
+docker-compose.override.yml
+
+########################################
+# Kubernetes / Helm
+########################################
+*.secret.yaml
+*.secret.yml
+secrets/
+charts/*/charts/
+charts/*/values-private.yaml
+
+########################################
+# Testcontainers
+########################################
+testcontainers.properties
+
+########################################
+# Node (si usas frontend Angular/React)
+########################################
+node_modules/
+dist/
+npm-debug.log*
+yarn-error.log*
+
+########################################
+# Otros
+########################################
+*.swp
+*.swo
+*~

@@ -1,0 +1,204 @@
+openapi: 3.0.3
+
+info:
+  title: "Payment Order Service"
+  version: "1.0.0"
+  description: "REST API migrated from legacy SOAP PaymentOrderService."
+
+servers:
+  - url: "http://localhost:8080"
+
+paths:
+  /payment-initiation/payment-orders:
+    post:
+      operationId: initiatePaymentOrder
+      summary: "Initiate a payment order"
+      tags: [PaymentOrder]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentOrderInitiationRequest"
+      responses:
+        "201":
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentOrder"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "500":
+          $ref: "#/components/responses/Problem"
+
+  /payment-initiation/payment-orders/{id}:
+    get:
+      operationId: retrievePaymentOrder
+      summary: "Retrieve a payment order"
+      tags: [PaymentOrder]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            maxLength: 40
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentOrder"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "500":
+          $ref: "#/components/responses/Problem"
+
+  /payment-initiation/payment-orders/{id}/status:
+    get:
+      operationId: retrievePaymentOrderStatus
+      summary: "Retrieve payment order status"
+      tags: [PaymentOrder]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            maxLength: 40
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentOrderStatus"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "500":
+          $ref: "#/components/responses/Problem"
+
+components:
+  responses:
+    Problem:
+      description: "RFC 7807 problem response"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+
+  schemas:
+    PaymentOrderInitiationRequest:
+      type: object
+      required:
+        - externalReference
+        - debtorAccount
+        - creditorAccount
+        - instructedAmount
+        - requestedExecutionDate
+      properties:
+        externalReference:
+          type: string
+          maxLength: 70
+        debtorAccount:
+          $ref: "#/components/schemas/AccountReference"
+        creditorAccount:
+          $ref: "#/components/schemas/AccountReference"
+        instructedAmount:
+          $ref: "#/components/schemas/Money"
+        remittanceInformation:
+          type: string
+          maxLength: 140
+          nullable: true
+        requestedExecutionDate:
+          type: string
+          format: date
+
+    PaymentOrder:
+      type: object
+      required:
+        - id
+        - externalReference
+        - debtorAccount
+        - creditorAccount
+        - instructedAmount
+        - requestedExecutionDate
+        - status
+      properties:
+        id:
+          type: string
+          description: "Payment order id"
+        externalReference:
+          type: string
+        debtorAccount:
+          $ref: "#/components/schemas/AccountReference"
+        creditorAccount:
+          $ref: "#/components/schemas/AccountReference"
+        instructedAmount:
+          $ref: "#/components/schemas/Money"
+        remittanceInformation:
+          type: string
+          nullable: true
+        requestedExecutionDate:
+          type: string
+          format: date
+        status:
+          type: string
+
+    PaymentOrderStatus:
+      type: object
+      required:
+        - id
+        - status
+        - lastUpdate
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        lastUpdate:
+          type: string
+          format: date-time
+
+    AccountReference:
+      type: object
+      required:
+        - iban
+      properties:
+        iban:
+          type: string
+          maxLength: 34
+
+    Money:
+      type: object
+      required:
+        - amount
+        - currency
+      properties:
+        amount:
+          type: number
+          format: decimal
+        currency:
+          type: string
+
+    ProblemDetails:
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+        - instance
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
